@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 import re
 
+# ADDED BY ABDUL RAHMAN MASHUD - LOGINS FEATURE
 # ---------- ADMIN LOGINS ----------
 ADMIN_ACCOUNTS = {
     "9999999999": {"password": "Admin123", "name": "Usted Admin"},
