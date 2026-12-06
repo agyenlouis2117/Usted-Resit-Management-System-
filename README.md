@@ -1,5 +1,5 @@
 # USTED Resit Management System
-A simple system to help USTED students apply for resit exams, and help admins manage registrations, bookings, and results.
+A simple desktop app(system) to help USTED students apply for resit exams, view failed courses, make payment offline and help admins manage registrations, bookings, and results.
 
 ## Features
 
@@ -13,12 +13,17 @@ A simple system to help USTED students apply for resit exams, and help admins ma
 1. Python
 2. GitHub for Collaboration
 
-## How to run
+## How to run 
 1. Download or clone this repo
 2. Open terminal/CMD
 3. Run:
    python usted_resit_app.py
 4. Follow the on-screen menu
+
+## Also can run on any laptop
+1. Install python. Download from https://www.python.org
+2. Tick** "Add python to PATH" ** during istall.
+3. Download this project and click the green button named code on gitHub. Then download ZIP, Then unzip it 
 
 ## Team Members & Contributions
 |Name|GitHub Username|Role|
