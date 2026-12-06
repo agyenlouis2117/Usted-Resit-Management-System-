@@ -22,7 +22,7 @@ A simple desktop app(system) to help USTED students apply for resit exams, view 
 
 ## Also can run on any laptop
 1. Install python. Download from https://www.python.org
-2. Tick** "Add python to PATH" ** during istall.
+2. Tick** "Add python to PATH" ** during install.
 3. Download this project and click the green button named code on gitHub. Then download ZIP, Then unzip it 
 
 ## Team Members & Contributions
