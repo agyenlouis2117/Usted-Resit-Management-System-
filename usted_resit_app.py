@@ -1,3 +1,4 @@
+# Added by Frank-Owusu - Student Registration Feature
 import tkinter as tk
 from tkinter import messagebox, ttk
 import re
