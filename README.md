@@ -2,6 +2,7 @@
 A simple system to help USTED students apply for resit exams, and help admins manage registrations, bookings, and results.
 
 ## Features
+
 -Student Registration
 -Student Login
 -Apply/Book for Resit Exams
