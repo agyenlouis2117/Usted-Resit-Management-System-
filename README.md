@@ -32,4 +32,4 @@ A simple system to help USTED students apply for resit exams, and help admins ma
 Each member worked on their own branch and created a Pull Request, which was reviewed and merged into main by the project owner.
 
 ## Project By
-USTED Students - Group Project
+USTED IT 3K Students - Group 2 Project
