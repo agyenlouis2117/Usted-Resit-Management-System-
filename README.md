@@ -3,15 +3,15 @@ A simple system to help USTED students apply for resit exams, and help admins ma
 
 ## Features
 
--Student Registration
--Student Login
--Apply/Book for Resit Exams
--Admin Dashboard to manage students and resits
--View Resit schedule and status
+1. Student Registration
+2. Student Login
+3. Apply/Book for Resit Exams
+4. Admin Dashboard to manage students and resits
+5. View Resit schedule and status
 
 ## Technology Used
--Python
--GitHub for Collaboration
+1. Python
+2. GitHub for Collaboration
 
 ## How to run
 1. Download or clone this repo
