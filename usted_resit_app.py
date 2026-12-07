@@ -340,6 +340,7 @@ def logout():
     MY_RESITS=[]; PENDING_COURSE=None; show_login()
 
 # ---------- LOGIN ----------
+# Created by: Chicago-cmd-Login Feature
 def show_login():
     for w in root.winfo_children(): w.destroy()
     outer = tk.Frame(root, bg=NAVY); outer.pack(fill="both", expand=True)
