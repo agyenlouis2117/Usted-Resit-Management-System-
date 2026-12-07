@@ -1,4 +1,3 @@
-# Added by Frank-Owusu - Student Registration Feature
 import tkinter as tk
 from tkinter import messagebox, ttk
 import re
@@ -111,6 +110,7 @@ def student_my_resits():
         modern_card(content_frame,"No paid resits yet","You have not completed payment for any resit. Go to Register Resit → Pay Offline to confirm.",accent=ORANGE); return
     for r in MY_RESITS: modern_card(content_frame,r,"Status: Paid - Registered  •  Fee: GHS 150  •  Payment confirmed offline.",accent=GREEN)
 
+# Added by Frank-Owusu-Student Registration Feature
 def student_register():
     header_block("Register for Resit","Step 1: Choose course  •  Step 2: Pay Offline  •  Step 3: Registered")
     for c in MY_COURSES:
