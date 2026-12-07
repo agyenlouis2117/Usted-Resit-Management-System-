@@ -68,7 +68,7 @@ def header_block(title,subtitle):
 def build_student_sidebar():
     tk.Label(sidebar,text="  USTED",font=("Segoe UI",18,"bold"),bg=NAVY,fg="white",anchor="w").pack(fill="x",padx=10,pady=(18,0))
     tk.Label(sidebar,text="  Student Portal",font=("Segoe UI",10),bg=NAVY,fg="#9FB3C8",anchor="w").pack(fill="x",padx=10,pady=(0,15))
-    for label,page in [("  ⌂   Student Portal","Dashboard"),("  ▦   My Resits","My Resits"),("  +   Register Resit","Register"),("  ₵   Payment","Payment"),("  ◷   Timetable","Timetable"),("  ≡   Results","Results"),("  ↗   My Progress","Progress"),("  ○   Profile","Profile")]:
+    for label,page in [("  ⌂   Student Portal","Dashboard"),("  ▦   My Resits","My Resits"),("  ◷   Timetable","Timetable"),("  ≡   Results","Results"),("  ↗   My Progress","Progress"),("  ○   Profile","Profile")]:
         bg=NAVY2 if current_page==page else NAVY
         tk.Button(sidebar,text=label,bg=bg,fg="white",font=("Segoe UI",11),anchor="w",bd=0,padx=12,pady=11,command=lambda p=page: show_student_page(p)).pack(fill="x",padx=8,pady=1)
     tk.Button(sidebar,text="  ←   Sign out",bg=NAVY,fg="#FCA5A5",font=("Segoe UI",11),anchor="w",bd=0,padx=12,pady=10,command=logout).pack(fill="x",side="bottom",padx=8,pady=10)
@@ -81,7 +81,7 @@ def show_student_page(page):
     for w in sidebar.winfo_children(): w.destroy()
     build_student_sidebar()
     clear_content()
-    {"Dashboard":student_dashboard,"My Resits":student_my_resits,"Register":student_register,"Payment":student_payment,"Timetable":student_timetable,"Results":student_results,"Progress":student_progress,"Profile":student_profile}[page]()
+    {"Dashboard":student_dashboard,"My Resits":student_my_resits,"Timetable":student_timetable,"Results":student_results,"Progress":student_progress,"Profile":student_profile}[page]()
     canvas.yview_moveto(0)
 
 def student_dashboard():
@@ -109,82 +109,6 @@ def student_my_resits():
     if not MY_RESITS:
         modern_card(content_frame,"No paid resits yet","You have not completed payment for any resit. Go to Register Resit → Pay Offline to confirm.",accent=ORANGE); return
     for r in MY_RESITS: modern_card(content_frame,r,"Status: Paid - Registered  •  Fee: GHS 150  •  Payment confirmed offline.",accent=GREEN)
-
-# Added by Frank-Owusu-Student Registration Feature
-def student_register():
-    header_block("Register for Resit","Step 1: Choose course  •  Step 2: Pay Offline  •  Step 3: Registered")
-    for c in MY_COURSES:
-        f=tk.Frame(content_frame,bg=CARD,highlightbackground="#E5E7EB",highlightthickness=1); f.pack(fill="x",padx=22,pady=6)
-        tk.Label(f,text=f"{c['code']}  {c['name']}",font=("Segoe UI",11,"bold"),bg=CARD,anchor="w").pack(side="left",padx=16,pady=12)
-        if c['failed']:
-            tk.Label(f,text="Fee: GHS 150",font=("Segoe UI",10,"bold"),bg=CARD).pack(side="left",padx=8)
-            label=f"{c['code']} {c['name']}"
-            if label in MY_RESITS: tk.Label(f,text="✓ Paid & Registered",fg=GREEN,bg=CARD,font=("Segoe UI",10,"bold")).pack(side="right",padx=16)
-            else: tk.Button(f,text="Register & Pay →",bg=TEAL,fg="white",font=("Segoe UI",10,"bold"),bd=0,padx=14,pady=6,command=lambda cc=c: go_to_payment(cc)).pack(side="right",padx=16,pady=8)
-        else: tk.Label(f,text="Passed — No Resit Needed",fg=GREY,bg=CARD).pack(side="right",padx=16)
-
-def go_to_payment(course):
-    global PENDING_COURSE; PENDING_COURSE=course; show_student_page("Payment")
-
-def student_payment():
-    global PENDING_COURSE
-    header_block("Payment Profile", "Offline Payment  •  No Cash Required")
-    modern_card(content_frame, "Payment Information", f"Student: {CURRENT_STUDENT['name']} ({CURRENT_STUDENT['id']})\nProgramme: {CURRENT_STUDENT['programme']}  •  {CURRENT_STUDENT['level']}\nPayment Mode: OFFLINE - No Internet Needed, No Cash\nHow to Pay Offline:\n1. GCB Bank - Go to any GCB branch / ATM transfer\n2. Telecel - Dial Telecel USSD *505# offline\n3. MTN MoMo - Dial *170# offline\nAccepted Methods ONLY: GCB Bank Account, Telecel Account, MTN MoMo Account", accent=NAVY)
-    course_var = tk.StringVar()
-    if not PENDING_COURSE:
-        modern_card(content_frame, "Select Course To Pay For", "You came directly to Payment. Choose your failed course below, then pay.", accent=ORANGE)
-        failed_courses = [f"{c['code']} {c['name']}" for c in MY_COURSES if c['failed']]
-        if failed_courses:
-            course_var.set(failed_courses[0])
-            ttk.Combobox(content_frame, textvariable=course_var, values=failed_courses, font=("Segoe UI", 11), width=40, state="readonly").pack(padx=22, pady=5, anchor="w")
-        else:
-            modern_card(content_frame, "No Failed Courses", "You have no failed courses to pay for.", accent=GREEN)
-    else:
-        modern_card(content_frame, f"Pay For: {PENDING_COURSE['code']} {PENDING_COURSE['name']}", "Amount: GHS 150  •  Pay offline first, then enter your Transaction Reference below to confirm.", accent=ORANGE)
-    form = tk.Frame(content_frame, bg=CARD, highlightbackground="#E5E7EB", highlightthickness=1); form.pack(fill="x", padx=22, pady=8)
-    tk.Label(form, text="CONFIRM OFFLINE PAYMENT", font=("Segoe UI", 11, "bold"), bg=CARD, fg=NAVY, anchor="w").pack(fill="x", padx=16, pady=(12,6))
-    tk.Label(form, text="Payment Method (Only 3 Allowed):", font=("Segoe UI", 10), bg=CARD, anchor="w").pack(fill="x", padx=16)
-    e_method = ttk.Combobox(form, values=PAYMENT_METHODS, font=("Segoe UI", 11), width=35, state="readonly"); e_method.set(PAYMENT_METHODS[2]); e_method.pack(padx=16, pady=5, anchor="w")
-    tk.Label(form, text="Account / MoMo Number (Numbers Only, 10 digits):", font=("Segoe UI", 10), bg=CARD, anchor="w").pack(fill="x", padx=16)
-    e_acc = tk.Entry(form, font=("Segoe UI", 12), width=35, relief="solid", bd=1); e_acc.pack(padx=16, pady=5, anchor="w")
-    def on_acc_key(e=None):
-        txt = e_acc.get(); cleaned = "".join(ch for ch in txt if ch.isdigit())[:10]
-        if txt != cleaned: e_acc.delete(0, tk.END); e_acc.insert(0, cleaned)
-    e_acc.bind("<KeyRelease>", on_acc_key)
-    tk.Label(form, text="Transaction / Reference ID (From Bank Slip / MoMo SMS):", font=("Segoe UI", 10), bg=CARD, anchor="w").pack(fill="x", padx=16)
-    e_ref = tk.Entry(form, font=("Segoe UI", 12), width=35, relief="solid", bd=1); e_ref.pack(padx=16, pady=5, anchor="w")
-    tk.Label(form, text="Amount: GHS 150 (Fixed)", font=("Segoe UI", 10, "bold"), bg=CARD, anchor="w").pack(fill="x", padx=16, pady=4)
-    tk.Label(form, text="No Cash Payment Allowed. Pay offline via Bank / USSD, then confirm here.", font=("Segoe UI", 9), bg=CARD, fg=RED, anchor="w").pack(fill="x", padx=16, pady=(0,6))
-    def do_pay():
-        global PENDING_COURSE
-        method = e_method.get(); acc = e_acc.get().strip(); ref = e_ref.get().strip()
-        if method not in PAYMENT_METHODS:
-            messagebox.showerror("Blocked", "Use ONLY: GCB Bank, Telecel, or MTN MoMo."); return
-        if len(acc) != 10 or not acc.isdigit():
-            messagebox.showerror("Error", "Account / MoMo number must be exactly 10 digits"); return
-        if not ref:
-            messagebox.showerror("Error", "Please enter Transaction / Reference ID"); return
-        course_to_pay = PENDING_COURSE
-        if course_to_pay is None:
-            selected = course_var.get()
-            for c in MY_COURSES:
-                if f"{c['code']} {c['name']}" == selected: course_to_pay = c; break
-        if course_to_pay is None:
-            messagebox.showerror("Error", "No course selected. Go to Register Resit first and click Register & Pay."); return
-        label = f"{course_to_pay['code']} {course_to_pay['name']}"
-        if label in MY_RESITS:
-            messagebox.showinfo("Already Paid", f"{label} is already Paid & Registered."); show_student_page("My Resits"); return
-        PAYMENTS.append({"course": label, "method": method, "account": acc, "amount": "GHS 150", "status": "Paid Offline", "ref": ref})
-        REGISTRATIONS.append({"name": CURRENT_STUDENT['name'], "id": CURRENT_STUDENT['id'], "programme": CURRENT_STUDENT['programme'], "level": CURRENT_STUDENT['level'], "course": label, "fee": "GHS 150", "status": "Paid - Registered", "method": method})
-        MY_RESITS.append(label)
-        messagebox.showinfo("Payment Confirmed", f"Paid GHS 150 for {label}\nMethod: {method}\nAccount: {acc}\nReference: {ref}\nMode: Offline - No Cash\nYou are now REGISTERED.")
-        PENDING_COURSE = None
-        show_student_page("My Resits")
-    tk.Button(form, text="Confirm Offline Payment →", command=do_pay, bg=GREEN, fg="white", font=("Segoe UI", 12, "bold"), bd=0, padx=20, pady=8).pack(padx=16, pady=(6,14), anchor="w")
-    tk.Label(content_frame, text="Payment History", font=("Segoe UI", 13, "bold"), bg=LIGHT_BG, anchor="w").pack(fill="x", padx=22, pady=(10,0))
-    if not PAYMENTS: modern_card(content_frame, "No payments yet", "Your offline payments will appear here.", accent=GREY)
-    for p in PAYMENTS:
-        modern_card(content_frame, p['course'], f"Method: {p['method']}  •  Account: {p['account']}  •  Ref: {p.get('ref','')}  •  Amount: {p['amount']}  •  Status: {p['status']}", accent=GREEN)
 
 def student_timetable():
     header_block("Resit Timetable", "Date, time and venue for your resits")
